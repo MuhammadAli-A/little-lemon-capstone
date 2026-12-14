@@ -1,0 +1,29 @@
+[
+  {
+    "model": "restaurant.menu",
+    "pk": 1,
+    "fields": {
+      "title": "Greek Salad",
+      "price": "12.50",
+      "inventory": 18
+    }
+  },
+  {
+    "model": "restaurant.menu",
+    "pk": 2,
+    "fields": {
+      "title": "Bruschetta",
+      "price": "8.75",
+      "inventory": 12
+    }
+  },
+  {
+    "model": "restaurant.menu",
+    "pk": 3,
+    "fields": {
+      "title": "Lemon Dessert",
+      "price": "6.50",
+      "inventory": 9
+    }
+  }
+]

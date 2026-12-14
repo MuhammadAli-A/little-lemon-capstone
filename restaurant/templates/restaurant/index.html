@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Little Lemon is a Chicago restaurant serving seasonal Mediterranean food.">
+  <title>Little Lemon | Chicago</title>
+  <link rel="stylesheet" href="{% static 'restaurant/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="{% url 'home' %}">Little Lemon</a>
+      <nav aria-label="Primary navigation">
+        <a href="{% url 'menu-list' %}">Menu</a>
+        <a href="{% url 'booking-list' %}">Bookings</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="restaurant-name">
+      <div class="wrap">
+        <p class="location">Chicago, Illinois</p>
+        <h1 id="restaurant-name">Little Lemon</h1>
+        <p class="intro">Seasonal Mediterranean cooking and a warm welcome in Chicago.</p>
+        <a class="button" href="{% url 'menu-list' %}">Explore the menu</a>
+      </div>
+    </section>
+    <section class="wrap booking" aria-labelledby="booking-title">
+      <div>
+        <h2 id="booking-title">Book a table</h2>
+        <p>Use your account to create or manage a reservation.</p>
+      </div>
+      <a href="{% url 'booking-list' %}">Open the booking API</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,256 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "little-lemon.capstone",
+  "resources": [
+    {
+      "_id": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "parentId": null,
+      "name": "Little Lemon API",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_f862c12c4b2543e0a2f7fd089fd29a64",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://127.0.0.1:8000",
+        "customer_token": "",
+        "staff_token": "",
+        "booking_id": 1,
+        "menu_id": 1
+      }
+    },
+    {
+      "_id": "req_00000000000000000000000000000001",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Register customer",
+      "method": "POST",
+      "sortKey": 1000,
+      "url": "{{ _.base_url }}/restaurant/auth/users/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"reviewer\",\n  \"email\": \"reviewer@example.test\",\n  \"password\": \"Grove!Dinner-8074\"\n}"
+      }
+    },
+    {
+      "_id": "req_00000000000000000000000000000002",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Log in as customer",
+      "method": "POST",
+      "sortKey": 2000,
+      "url": "{{ _.base_url }}/restaurant/auth/token/login/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"reviewer\",\n  \"password\": \"Grove!Dinner-8074\"\n}"
+      }
+    },
+    {
+      "_id": "req_00000000000000000000000000000003",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "List menu",
+      "method": "GET",
+      "sortKey": 3000,
+      "url": "{{ _.base_url }}/restaurant/menu/",
+      "headers": []
+    },
+    {
+      "_id": "req_00000000000000000000000000000004",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Create booking",
+      "method": "POST",
+      "sortKey": 4000,
+      "url": "{{ _.base_url }}/restaurant/booking/tables/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Token {{ _.customer_token }}"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Jordan Lee\",\n  \"no_of_guests\": 3,\n  \"booking_date\": \"2030-06-15T19:00:00Z\"\n}"
+      }
+    },
+    {
+      "_id": "req_00000000000000000000000000000005",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "List bookings",
+      "method": "GET",
+      "sortKey": 5000,
+      "url": "{{ _.base_url }}/restaurant/booking/tables/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Token {{ _.customer_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_00000000000000000000000000000006",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Get booking",
+      "method": "GET",
+      "sortKey": 6000,
+      "url": "{{ _.base_url }}/restaurant/booking/tables/{{ _.booking_id }}/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Token {{ _.customer_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_00000000000000000000000000000007",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Update booking",
+      "method": "PUT",
+      "sortKey": 7000,
+      "url": "{{ _.base_url }}/restaurant/booking/tables/{{ _.booking_id }}/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Token {{ _.customer_token }}"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Jordan Lee\",\n  \"no_of_guests\": 4,\n  \"booking_date\": \"2030-06-15T19:00:00Z\"\n}"
+      }
+    },
+    {
+      "_id": "req_00000000000000000000000000000008",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Delete booking",
+      "method": "DELETE",
+      "sortKey": 8000,
+      "url": "{{ _.base_url }}/restaurant/booking/tables/{{ _.booking_id }}/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Token {{ _.customer_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_00000000000000000000000000000009",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Log in as staff",
+      "method": "POST",
+      "sortKey": 9000,
+      "url": "{{ _.base_url }}/restaurant/auth/token/login/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"replace-with-staff-username\",\n  \"password\": \"replace-with-staff-password\"\n}"
+      }
+    },
+    {
+      "_id": "req_00000000000000000000000000000010",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Create menu item",
+      "method": "POST",
+      "sortKey": 10000,
+      "url": "{{ _.base_url }}/restaurant/menu/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Token {{ _.staff_token }}"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Lemon Pasta\",\n  \"price\": \"14.50\",\n  \"inventory\": 18\n}"
+      }
+    },
+    {
+      "_id": "req_00000000000000000000000000000011",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Get menu item",
+      "method": "GET",
+      "sortKey": 11000,
+      "url": "{{ _.base_url }}/restaurant/menu/{{ _.menu_id }}/",
+      "headers": []
+    },
+    {
+      "_id": "req_00000000000000000000000000000012",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Update menu item",
+      "method": "PUT",
+      "sortKey": 12000,
+      "url": "{{ _.base_url }}/restaurant/menu/{{ _.menu_id }}/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Token {{ _.staff_token }}"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Lemon Pasta\",\n  \"price\": \"14.50\",\n  \"inventory\": 20\n}"
+      }
+    },
+    {
+      "_id": "req_00000000000000000000000000000013",
+      "parentId": "wrk_62c9721e8eb14c088258465dd52cefbf",
+      "_type": "request",
+      "name": "Delete menu item",
+      "method": "DELETE",
+      "sortKey": 13000,
+      "url": "{{ _.base_url }}/restaurant/menu/{{ _.menu_id }}/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Token {{ _.staff_token }}"
+        }
+      ]
+    }
+  ]
+}
